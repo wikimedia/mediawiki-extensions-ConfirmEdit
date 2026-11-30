@@ -71,7 +71,7 @@ class MakeGlobalVariablesScriptHookHandlerTest extends MediaWikiIntegrationTestC
 		);
 
 		/**
-		 * @var $mockExtensionRegistry \MediaWiki\Registration\ExtensionRegistry
+		 * @var ExtensionRegistry $mockExtensionRegistry
 		 */
 		$mockExtensionRegistry = $this->createMock( ExtensionRegistry::class );
 		$mockExtensionRegistry->method( 'isLoaded' )

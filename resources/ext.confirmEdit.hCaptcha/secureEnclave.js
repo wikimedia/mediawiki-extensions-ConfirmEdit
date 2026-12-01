@@ -267,13 +267,18 @@ function useSecureEnclave( win ) {
 
 	// Work out what interface we are loading hCaptcha on
 	let interfaceName = 'unknown';
-	if ( mw.config.get( 'wgCanonicalSpecialPageName' ) === 'CreateAccount' ) {
+	const specialPageName = mw.config.get( 'wgCanonicalSpecialPageName' );
+	if ( specialPageName ) {
+		// Other special pages with a CAPTCHA field, such as Wikibase's Special:NewItem
+		interfaceName = 'special-' + specialPageName.toLowerCase();
+	}
+	if ( specialPageName === 'CreateAccount' ) {
 		interfaceName = 'createaccount';
 	}
 	if ( mw.config.get( 'wgAction' ) === 'edit' || mw.config.get( 'wgAction' ) === 'submit' ) {
 		interfaceName = 'edit';
 	}
-	if ( mw.config.get( 'wgCanonicalSpecialPageName' ) === 'Userlogin' ) {
+	if ( specialPageName === 'Userlogin' ) {
 		interfaceName = 'login';
 	}
 	if ( MCR_EDIT_ACTIONS.includes( mw.config.get( 'wgAction' ) ) ) {

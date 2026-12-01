@@ -487,6 +487,11 @@ QUnit.test.each( 'should measure hCaptcha load and execute timing for successful
 		specialPageName: 'Userlogin',
 		expectedInterfaceName: 'login',
 		expectedTrackCallCount: 5
+	},
+	'Special page is NewItem': {
+		specialPageName: 'NewItem',
+		expectedInterfaceName: 'special-newitem',
+		expectedTrackCallCount: 5
 	}
 }, function ( assert, data ) {
 	mw.config.set( 'wgCanonicalSpecialPageName', data.specialPageName );

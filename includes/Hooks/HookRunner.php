@@ -37,7 +37,6 @@ class HookRunner implements
 	ConfirmEditTriggersCaptchaHook,
 	ConfirmEditCanUserSkipCaptchaHook,
 	ConfirmEditCaptchaClassHook,
-	ConfirmEditHCaptchaRiskScoreRetrievedForBlocksHook,
 	ConfirmEditBeforeForceShowCaptchaHook,
 	ConfirmEditGetGlobalInstanceFromContextHook
 {
@@ -79,21 +78,6 @@ class HookRunner implements
 				$action,
 				&$className
 			]
-		);
-	}
-
-	/** @inheritDoc */
-	public function onConfirmEditHCaptchaRiskScoreRetrievedForBlocks(
-		float $riskScore,
-		array $relevantBlocks,
-		UserIdentity $user,
-		string $pageViewId,
-		$request
-	): void {
-		$this->hookContainer->run(
-			'ConfirmEditHCaptchaRiskScoreRetrievedForBlocks',
-			[ $riskScore, $relevantBlocks, $user, $pageViewId, $request ],
-			[ 'abortable' => false ]
 		);
 	}
 

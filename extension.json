@@ -132,15 +132,6 @@
 				"MobileFrontend.Context"
 			]
 		},
-		"BeforePageDisplayHookHandler": {
-			"class": "MediaWiki\\Extension\\ConfirmEdit\\Hooks\\Handlers\\BeforePageDisplayHookHandler",
-			"services": [
-				"MainConfig",
-				"ConfirmEditCaptchaFactory",
-				"ConfirmEditHCaptchaBlocksLookup",
-				"ConfirmEditHCaptchaRiskScoreCrawlerFilter"
-			]
-		},
 		"UserGetRightsHookHandler": {
 			"class": "MediaWiki\\Extension\\ConfirmEdit\\Hooks\\Handlers\\UserGetRightsHookHandler",
 			"services": [
@@ -169,8 +160,7 @@
 		"EditFilterMergedContent": "ConfirmEditHooks",
 		"APIGetAllowedParams": "ConfirmEditHooks",
 		"AuthChangeFormFields": "ConfirmEditHooks",
-		"AbuseFilterCustomActions": "AbuseFilterHooks",
-		"BeforePageDisplay": "BeforePageDisplayHookHandler"
+		"AbuseFilterCustomActions": "AbuseFilterHooks"
 	},
 	"AuthManagerAutoConfig": {
 		"preauth": {

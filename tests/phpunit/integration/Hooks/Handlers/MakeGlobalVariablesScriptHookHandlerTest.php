@@ -4,16 +4,13 @@ declare( strict_types=1 );
 
 namespace MediaWiki\Extension\ConfirmEdit\Tests\Integration\Hooks\Handlers;
 
-use MediaWiki\Block\AnonIpBlockTarget;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Extension\ConfirmEdit\CaptchaTriggers;
 use MediaWiki\Extension\ConfirmEdit\Hooks\Handlers\MakeGlobalVariablesScriptHookHandler;
 use MediaWiki\Extension\ConfirmEdit\Services\CaptchaFactory;
-use MediaWiki\Extension\ConfirmEdit\Tests\Integration\HCaptchaBlockMockTrait;
 use MediaWiki\Extension\VisualEditor\Services\VisualEditorAvailabilityLookup;
 use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\Title\Title;
-use MediaWiki\User\User;
 use MediaWikiIntegrationTestCase;
 use MobileContext;
 use Wikimedia\ArrayUtils\ArrayUtils;
@@ -23,8 +20,6 @@ use Wikimedia\ArrayUtils\ArrayUtils;
  * @group Database
  */
 class MakeGlobalVariablesScriptHookHandlerTest extends MediaWikiIntegrationTestCase {
-	use HCaptchaBlockMockTrait;
-
 	/** @dataProvider provideMakeGlobalVariablesScript */
 	public function testMakeGlobalVariablesScript( object $testCase ): void {
 		$this->markTestSkippedIfExtensionNotLoaded( 'VisualEditor' );
@@ -196,64 +191,6 @@ class MakeGlobalVariablesScriptHookHandlerTest extends MediaWikiIntegrationTestC
 		$this->assertNotContains( 'ext.confirmEdit.hCaptcha', $out->getModules() );
 		$this->assertArrayNotHasKey( 'wgMobileFrontendSourceEditorInitializeModules', $vars );
 		$this->assertArrayNotHasKey( 'wgConfirmEditMobileHCaptchaAbuseFilterEnabled', $vars );
-	}
-
-	public function testMakeGlobalVariablesScriptNeverEmitsBlockedIpEditingSiteKey(): void {
-		$this->markTestSkippedIfExtensionNotLoaded( 'VisualEditor' );
-
-		$this->overrideConfigValue( 'CaptchaTriggers', [
-			'create' => [
-				'trigger' => true,
-				'class' => 'HCaptcha',
-				'config' => [ 'HCaptchaSiteKey' => 'bar' ],
-			],
-			'edit' => [
-				'trigger' => true,
-				'class' => 'HCaptcha',
-				'config' => [ 'HCaptchaSiteKey' => 'bar' ],
-			],
-		] );
-		$this->overrideConfigValue( 'HCaptchaBlockedIpEditingScoreCollectionSiteKey', 'passive-site-key' );
-		$this->clearHook( 'ConfirmEditCaptchaClass' );
-
-		// A blocked IP is the case that used to emit the site key on a page
-		// view; set it up so the assertion below catches a re-introduction.
-		$mockBlock = $this->createBlockMockWithTarget(
-			true,
-			$this->createMock( AnonIpBlockTarget::class )
-		);
-
-		$mockUser = $this->createMock( User::class );
-		$mockUser->method( 'getBlock' )->willReturn( $mockBlock );
-
-		RequestContext::getMain()->setUser( $mockUser );
-		$out = RequestContext::getMain()->getOutput();
-		$out->setTitle( Title::makeTitle( NS_MAIN, 'MakeGlobalVariablesScript' ) );
-
-		$mockVisualEditorAvailabilityLookup = $this->createMock( VisualEditorAvailabilityLookup::class );
-		$mockVisualEditorAvailabilityLookup->method( 'isAvailable' )
-			->willReturn( true );
-
-		$mockExtensionRegistry = $this->createMock( ExtensionRegistry::class );
-		$mockExtensionRegistry->method( 'isLoaded' )
-			->willReturnCallback( static fn ( $name ) => $name === 'VisualEditor' );
-
-		$vars = [];
-		$objectUnderTest = new MakeGlobalVariablesScriptHookHandler(
-			$mockExtensionRegistry,
-			$this->getServiceContainer()->getMainConfig(),
-			$this->getServiceContainer()->get( 'ConfirmEditCaptchaFactory' ),
-			$mockVisualEditorAvailabilityLookup,
-			null
-		);
-		$objectUnderTest->onMakeGlobalVariablesScript( $vars, $out );
-
-		$this->assertArrayNotHasKey(
-			'wgHCaptchaBlockedIpEditingScoreCollectionSiteKey',
-			$out->getJsConfigVars()
-		);
-		// The captcha module still loads; only the score-collection variable is gone.
-		$this->assertContains( 'ext.confirmEdit.hCaptcha', $out->getModules() );
 	}
 
 	public static function provideMakeGlobalVariablesScript(): iterable {

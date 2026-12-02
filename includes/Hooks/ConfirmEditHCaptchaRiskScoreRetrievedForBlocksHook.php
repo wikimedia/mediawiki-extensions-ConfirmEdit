@@ -13,8 +13,9 @@ use MediaWiki\User\UserIdentity;
  * Use the hook name "ConfirmEditHCaptchaRiskScoreRetrievedForBlocks" to
  * register handlers implementing this interface.
  *
- * @stable to implement
  * @since 1.47
+ * @deprecated since 1.48, no longer called as hCaptcha risk scores are no longer
+ *   collected for users seeing IP block notices
  * @ingroup Hooks
  */
 interface ConfirmEditHCaptchaRiskScoreRetrievedForBlocksHook {

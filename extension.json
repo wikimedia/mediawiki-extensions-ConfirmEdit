@@ -162,6 +162,12 @@
 		"AuthChangeFormFields": "ConfirmEditHooks",
 		"AbuseFilterCustomActions": "AbuseFilterHooks"
 	},
+	"DeprecatedHooks": {
+		"ConfirmEditHCaptchaRiskScoreRetrievedForBlocks": {
+			"deprecatedVersion": "1.48",
+			"component": "MediaWiki"
+		}
+	},
 	"AuthManagerAutoConfig": {
 		"preauth": {
 			"CaptchaPreAuthenticationProvider": {

@@ -205,35 +205,6 @@ class HCaptcha extends SimpleCaptcha {
 	}
 
 	/**
-	 * Retrieves the risk score associated with the provided token.
-	 *
-	 * @param WebRequest $request
-	 * @param string $token token from the POST data
-	 * @param UserIdentity $user User performing the verification
-	 * @param string[]|null $validKeys List of valid keys, null to use those for the current action.
-	 * @return float|false The risk score for the provided token, false on failure.
-	 */
-	public function retrieveRiskScore(
-		WebRequest $request,
-		string $token,
-		UserIdentity $user,
-		?array $validKeys = null
-	): float|false {
-		$json = $this->callSiteVerify( $token, $user, $request, $validKeys );
-
-		if ( $json === false ||
-			!$this->hasValidKey( $request, $token, $json, $user, $validKeys ) ) {
-			return false;
-		}
-
-		$this->addHCaptchaScore( $user, $json );
-
-		return is_numeric( $json['score'] ?? null ) ?
-			(float)$json['score'] :
-			false;
-	}
-
-	/**
 	 * Check, if the user solved the captcha.
 	 *
 	 * Based on reference implementation:
@@ -321,14 +292,12 @@ class HCaptcha extends SimpleCaptcha {
 	 * @param ?string $token The hCaptcha response token to verify
 	 * @param UserIdentity $user The user performing the action (used for logging)
 	 * @param WebRequest $webRequest Current request
-	 * @param ?array $validKeys The list of valid keys, null to use those for the current action.
 	 * @return array|false Decoded siteverify JSON response on success, false on failure
 	 */
 	private function callSiteVerify(
 		?string $token,
 		UserIdentity $user,
-		WebRequest $webRequest,
-		?array $validKeys = null
+		WebRequest $webRequest
 	): array|false {
 		$this->error = null;
 
@@ -346,7 +315,7 @@ class HCaptcha extends SimpleCaptcha {
 			);
 			return false;
 		}
-		$requestData = $this->buildSiteVerifyRequestData( $webRequest, $token, $validKeys );
+		$requestData = $this->buildSiteVerifyRequestData( $webRequest, $token );
 		$options = $requestData[ 'options' ];
 		$verifyUrl = $requestData[ 'verifyUrl' ];
 
@@ -361,13 +330,11 @@ class HCaptcha extends SimpleCaptcha {
 	/**
 	 * @param WebRequest $webRequest
 	 * @param string $token
-	 * @param ?array $validKeys The list of valid keys, null to use those for the current action.
 	 * @return array{options:array,verifyUrl:string}
 	 */
 	private function buildSiteVerifyRequestData(
 		WebRequest $webRequest,
-		string $token,
-		?array $validKeys = null
+		string $token
 	): array {
 		$data = [
 			'secret' => $this->hCaptchaConfig->get( 'HCaptchaSecretKey' ),
@@ -382,17 +349,15 @@ class HCaptcha extends SimpleCaptcha {
 		// solution is to send the sitekey for verification if one sitekey is valid, but this will not work
 		// when there is more than one sitekey defined.
 		if ( !$this->hCaptchaConfig->get( 'HCaptchaEnterprise' ) ) {
-			if ( $validKeys === null ) {
-				$validKeys = $this->getAllowedSiteKeysForCurrentAction();
-				// On the always-challenge resubmission the client states which widget it rendered,
-				// but ::shouldForceShowCaptcha is not set yet on this pass, so narrow to the
-				// always-challenge sitekey here and let hCaptcha confirm the claim.
-				if (
-					$this->getAlwaysChallengeSiteKey() !== null &&
-					$webRequest->getVal( 'wgConfirmEditForceShowCaptcha' ) !== null
-				) {
-					$validKeys = [ $this->getAlwaysChallengeSiteKey() ];
-				}
+			$validKeys = $this->getAllowedSiteKeysForCurrentAction();
+			// On the always-challenge resubmission the client states which widget it rendered,
+			// but ::shouldForceShowCaptcha is not set yet on this pass, so narrow to the
+			// always-challenge sitekey here and let hCaptcha confirm the claim.
+			if (
+				$this->getAlwaysChallengeSiteKey() !== null &&
+				$webRequest->getVal( 'wgConfirmEditForceShowCaptcha' ) !== null
+			) {
+				$validKeys = [ $this->getAlwaysChallengeSiteKey() ];
 			}
 			if ( count( $validKeys ) === 1 ) {
 				$data['sitekey'] = $validKeys[0];
@@ -504,16 +469,13 @@ class HCaptcha extends SimpleCaptcha {
 	 * @param null|string $token token from the POST data
 	 * @param array $json POST data returned from the siteverify API
 	 * @param UserIdentity $user User performing the verification
-	 * @param string[]|null $validKeys List of valid keys, null to use those for the current action. This is
-	 *   only checked if in enterprise mode.
 	 * @return bool
 	 */
 	private function hasValidKey(
 		WebRequest $webRequest,
 		?string $token,
 		array $json,
-		UserIdentity $user,
-		?array $validKeys = null
+		UserIdentity $user
 	): bool {
 		if ( !$json ) {
 			return false;
@@ -522,10 +484,7 @@ class HCaptcha extends SimpleCaptcha {
 		// sitekey is only returned in the API response for enterprise users. Non-enterprise users have no way
 		// to verify this check, so we skip it.
 		if ( $this->hCaptchaConfig->get( 'HCaptchaEnterprise' ) ) {
-			if ( $validKeys === null ) {
-				$validKeys = $this->getAllowedSiteKeysForCurrentAction();
-			}
-
+			$validKeys = $this->getAllowedSiteKeysForCurrentAction();
 			$siteKeyUsed = $json['sitekey'] ?? null;
 			if ( !in_array( $siteKeyUsed, $validKeys ) ) {
 				$this->error = 'sitekey-mismatch';

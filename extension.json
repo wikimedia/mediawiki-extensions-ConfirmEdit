@@ -368,8 +368,7 @@
 		]
 	},
 	"TestAutoloadClasses": {
-		"MediaWiki\\Extension\\ConfirmEdit\\Tests\\Integration\\CaptchaTestHelperTrait": "tests/phpunit/integration/CaptchaTestHelperTrait.php",
-		"MediaWiki\\Extension\\ConfirmEdit\\Tests\\Integration\\HCaptchaBlockMockTrait": "tests/phpunit/integration/HCaptchaBlockMockTrait.php"
+		"MediaWiki\\Extension\\ConfirmEdit\\Tests\\Integration\\CaptchaTestHelperTrait": "tests/phpunit/integration/CaptchaTestHelperTrait.php"
 	},
 	"manifest_version": 2
 }

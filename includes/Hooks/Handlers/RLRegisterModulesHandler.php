@@ -90,7 +90,6 @@ class RLRegisterModulesHandler implements ResourceLoaderRegisterModulesHook {
 					'ext.confirmEdit.hCaptcha/utils.js',
 					'ext.confirmEdit.hCaptcha/theme.js',
 					'ext.confirmEdit.hCaptcha/ProgressIndicatorWidget.js',
-					'ext.confirmEdit.hCaptcha/RiskScoreCollector.js',
 					'ext.confirmEdit.hCaptcha/ErrorWidget.js',
 					'ext.confirmEdit.hCaptcha/mobileFrontend/initMobileFrontend.js',
 					'ext.confirmEdit.hCaptcha/mobileFrontend/mobileFrontendSecureEnclave.js',

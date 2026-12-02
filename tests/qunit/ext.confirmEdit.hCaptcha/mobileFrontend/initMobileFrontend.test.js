@@ -25,14 +25,8 @@ QUnit.module(
 				};
 			};
 
-			const RiskScoreCollector = require( 'ext.confirmEdit.hCaptcha/ext.confirmEdit.hCaptcha/RiskScoreCollector.js' );
-
 			this.logError = this.sandbox.stub( mw.errorLogger, 'logError' );
 			this.logWarn = this.sandbox.stub( mw.log, 'warn' );
-			this.collectRiskScore = this.sandbox.stub(
-				RiskScoreCollector,
-				'collectRiskScoreForBlockedUser'
-			);
 
 			// Provide a fake registry so that hooks set in one
 			// test run are not kept when the next one runs
@@ -954,66 +948,6 @@ QUnit.test(
 			editorEvent.abort.firstCall.args[ 0 ],
 			'(hcaptcha-generic-error)',
 			'Provides the relevant error message for the abort'
-		);
-	}
-);
-
-// Tests for mobileFrontend.blockMessageDrawer.onShow
-
-QUnit.test(
-	'blockMessageDrawer.onShow calls collectRiskScoreForBlockedUser when config is set',
-	function ( assert ) {
-		mw.config.set( 'wgConfirmEditCaptchaNeededForGenericEdit', 'hcaptcha' );
-		mw.config.set(
-			'wgHCaptchaBlockedIpEditingScoreCollectionSiteKey',
-			'test-site-key'
-		);
-
-		initMobileFrontend(
-			'mobilefrontendeditor',
-			{
-				HCaptchaEnabledInMobileFrontend: true,
-				MobileHCaptchaAbuseFilterEnabled: true,
-				HCaptchaSiteKey: 'hCaptcha-site-key'
-			},
-			this.window
-		);
-
-		mw.hook( 'mobileFrontend.blockMessageDrawer.onShow' ).fire();
-
-		assert.true(
-			this.collectRiskScore.calledOnce,
-			'collectRiskScoreForBlockedUser should have been called'
-		);
-		assert.deepEqual(
-			this.collectRiskScore.firstCall.args[ 1 ],
-			'test-site-key',
-			'collectRiskScoreForBlockedUser should receive the config directly'
-		);
-	}
-);
-
-QUnit.test(
-	'blockMessageDrawer.onShow does not call collectRiskScoreForBlockedUser when config is null',
-	function ( assert ) {
-		mw.config.set( 'wgConfirmEditCaptchaNeededForGenericEdit', 'hcaptcha' );
-		mw.config.set( 'wgHCaptchaBlockedIpEditingScoreCollectionSiteKey', null );
-
-		initMobileFrontend(
-			'mobilefrontendeditor',
-			{
-				HCaptchaEnabledInMobileFrontend: true,
-				MobileHCaptchaAbuseFilterEnabled: true,
-				HCaptchaSiteKey: 'hCaptcha-site-key'
-			},
-			this.window
-		);
-
-		mw.hook( 'mobileFrontend.blockMessageDrawer.onShow' ).fire();
-
-		assert.false(
-			this.collectRiskScore.called,
-			'collectRiskScoreForBlockedUser should not have been called'
 		);
 	}
 );

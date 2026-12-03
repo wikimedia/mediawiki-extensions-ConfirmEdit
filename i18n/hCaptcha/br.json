@@ -16,5 +16,9 @@
 	"hcaptcha-help": "Diskoulmit ur goulenn Captcha hag adkasit talvoud ar respont evit captchaWord.",
 	"hcaptcha-privacy-policy": "Gwarezet eo al lec'hienn-mañ gant hCaptcha ha talvezout a ra e [https://www.hcaptcha.com/privacy Bolitikerezh Prevezded] hag e [https://www.hcaptcha.com/terms Dermenoù Servij].",
 	"hcaptcha-challenge-closed": "Evit kenderc'hel e rankit diskoulmañ ar captcha.",
-	"hcaptcha-challenge-expired": "Aet eo an amzer da ziskoulmañ ar c’haptcha da dermen. Klaskit en-dro mar plij."
+	"hcaptcha-challenge-expired": "Aet eo an amzer da ziskoulmañ ar c’haptcha da dermen. Klaskit en-dro mar plij.",
+	"hcaptcha-generic-error": "Ur fazi zo bet en ur enkargañ ar furmskrid. Adkargañ ar bajenn a rankot ober evit kenderc'hel.",
+	"hcaptcha-loading-indicator-label": "Gortozit e-pad ma echuomp enkargañ ar furmskrid...",
+	"hcaptcha-missing-token": "N'eo ket peurechu enkargañ ar furmskrid. Gortozit e-pad un nebeud eilennoù, ha klaskit en-dro.",
+	"hcaptcha-noscript": "Rekis eo JavaScript evit kenderc'hel. Gweredekait JavaScript en arventennoù ho merdeer ha freskait ar bajenn."
 }

@@ -101,8 +101,8 @@ mw.libs.confirmEdit.CaptchaWidget = function MwCaptchaWidget( config ) {
 mw.libs.confirmEdit.CaptchaWidget.static = {};
 
 /**
- * Returns the type of CAPTCHA that would be required to complete any edit, or false
- * if no CAPTCHA is required.
+ * Returns the type of CAPTCHA that would be required to complete any edit on the current
+ * page, or false if no CAPTCHA is required.
  *
  * A CAPTCHA may still be required to perform the edit based on the edit content, but this
  * can only be known after the first attempt to make the edit has occurred. If this returns

@@ -178,6 +178,8 @@ class SimpleCaptcha {
 		$captcha = $this->getCaptcha();
 		$index = $this->storeCaptcha( $captcha );
 
+		RequestContext::getMain()->getOutput()->enableOOUI();
+
 		return [
 			'html' =>
 				new FieldLayout(

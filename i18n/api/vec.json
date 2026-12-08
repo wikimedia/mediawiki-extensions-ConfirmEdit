@@ -1,0 +1,9 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"captcha-apihelp-param-captchaword": "Risposta al CAPTCHA",
+	"captcha-apihelp-param-captchaid": "ID del CAPTCHA de ła richiesta presedente"
+}

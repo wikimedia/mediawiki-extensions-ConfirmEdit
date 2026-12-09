@@ -132,8 +132,8 @@
 				"MobileFrontend.Context"
 			]
 		},
-		"UserGetRightsHookHandler": {
-			"class": "MediaWiki\\Extension\\ConfirmEdit\\Hooks\\Handlers\\UserGetRightsHookHandler",
+		"UserGetRightsRemoveHookHandler": {
+			"class": "MediaWiki\\Extension\\ConfirmEdit\\Hooks\\Handlers\\UserGetRightsRemoveHookHandler",
 			"services": [
 				"MainConfig"
 			]
@@ -150,7 +150,7 @@
 		"EmailUserForm": "ConfirmEditHooks",
 		"EmailUser": "ConfirmEditHooks",
 		"PageSaveComplete": "ConfirmEditHooks",
-		"UserGetRights": "UserGetRightsHookHandler",
+		"UserGetRightsRemove": "UserGetRightsRemoveHookHandler",
 		"TitleReadWhitelist": "ConfirmEditHooks",
 		"AlternateEditPreview": "ConfirmEditHooks",
 		"ResourceLoaderRegisterModules": "RLRegisterModulesHandler",
@@ -322,7 +322,7 @@
 			"value": 600
 		},
 		"SkipCaptchaMinimumEditCount": {
-			"description": "Minimum number of edits before skipcaptcha rights take effect.",
+			"description": "Minimum number of edits before skipcaptcha rights take effect. Does not apply to users with the bot right.",
 			"value": 0
 		}
 	},

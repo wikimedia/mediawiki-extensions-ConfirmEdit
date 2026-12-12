@@ -250,7 +250,6 @@ class HCaptchaTest extends MediaWikiIntegrationTestCase {
 						'hcaptcha_token' => 'abcdef',
 						'clientIp' => '127.0.0.1',
 						'ua' => false,
-						'user_exists_locally' => false,
 					];
 					$this->assertArrayContains( $expectedSubset, $context );
 				}
@@ -439,7 +438,6 @@ class HCaptchaTest extends MediaWikiIntegrationTestCase {
 						'captcha_trigger' => "edit trigger by '~2025-198' at [[Test]]",
 						'clientIp' => '127.0.0.1',
 						'ua' => false,
-						'user_exists_locally' => false,
 					];
 					$this->assertArrayContains( $expectedSubset, $actualData );
 					return true;
@@ -504,7 +502,6 @@ class HCaptchaTest extends MediaWikiIntegrationTestCase {
 						'hcaptcha_token' => 'abcdef',
 						'clientIp' => '127.0.0.1',
 						'ua' => false,
-						'user_exists_locally' => false,
 					];
 					$this->assertArrayContains( $expectedSubset, $actualData );
 					return true;
@@ -550,7 +547,6 @@ class HCaptchaTest extends MediaWikiIntegrationTestCase {
 						'hcaptcha_token' => 'abcdef',
 						'clientIp' => '127.0.0.1',
 						'ua' => false,
-						'user_exists_locally' => false,
 					];
 					$this->assertArrayContains( $expectedSubset, $actualData );
 					return true;
@@ -646,7 +642,6 @@ class HCaptchaTest extends MediaWikiIntegrationTestCase {
 			'hcaptcha_response_sitekey' => $enterpriseMode ? 'test-sitekey' : '-',
 			'clientIp' => '1.2.3.4',
 			'ua' => false,
-			'user_exists_locally' => false,
 		];
 
 		if ( $developerMode ) {

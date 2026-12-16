@@ -7,6 +7,7 @@ namespace MediaWiki\Extension\ConfirmEdit\Hooks\Handlers;
 use MediaWiki\Config\Config;
 use MediaWiki\Extension\ConfirmEdit\hCaptcha\HCaptcha;
 use MediaWiki\Extension\ConfirmEdit\Services\CaptchaFactory;
+use MediaWiki\Extension\ConfirmEdit\Services\CaptchaForActionLookup;
 use MediaWiki\Extension\VisualEditor\Services\VisualEditorAvailabilityLookup;
 use MediaWiki\Output\Hook\MakeGlobalVariablesScriptHook;
 use MediaWiki\Output\OutputPage;
@@ -27,6 +28,7 @@ class MakeGlobalVariablesScriptHookHandler implements MakeGlobalVariablesScriptH
 		private readonly ExtensionRegistry $extensionRegistry,
 		private readonly Config $config,
 		private readonly CaptchaFactory $captchaFactory,
+		private readonly CaptchaForActionLookup $captchaForActionLookup,
 		private readonly ?VisualEditorAvailabilityLookup $visualEditorAvailabilityLookup = null,
 		private readonly ?MobileContext $mobileContext = null
 	) {
@@ -52,21 +54,19 @@ class MakeGlobalVariablesScriptHookHandler implements MakeGlobalVariablesScriptH
 			$mobileFrontendAvailable = $this->mobileContext->shouldDisplayMobileView();
 		}
 
-		$captchaNeededForEdit = false;
-
 		$captchaInstance = $this->captchaFactory->getGlobalInstanceFromContext( $out );
-		if (
-			$captchaInstance->shouldCheck( $out->getWikiPage(), '', '', $out->getContext() )
-		) {
-			$captchaNeededForEdit = strtolower( $captchaInstance->getName() );
-		}
+		$neededCaptcha = $this->captchaForActionLookup->getCaptchaForGenericEdit(
+			$out->getWikiPage(),
+			$out->getContext()
+		);
 
-		$vars['wgConfirmEditCaptchaNeededForGenericEdit'] = $captchaNeededForEdit;
+		$vars['wgConfirmEditCaptchaNeededForGenericEdit'] = $neededCaptcha ?
+			strtolower( $neededCaptcha->getName() ) :
+			false;
 		$vars['wgConfirmEditForceShowCaptcha'] = $captchaInstance->shouldForceShowCaptcha();
 
-		// instanceof check necessary for Phan to be happy
-		if ( $captchaNeededForEdit === 'hcaptcha' && $captchaInstance instanceof HCaptcha ) {
-			$vars['wgConfirmEditHCaptchaSiteKey'] = $captchaInstance->getSiteKeyForAction();
+		if ( $neededCaptcha instanceof HCaptcha ) {
+			$vars['wgConfirmEditHCaptchaSiteKey'] = $neededCaptcha->getSiteKeyForAction();
 		}
 
 		// Load hCaptcha unconditionally if in use as MobileFrontend doesn't reload

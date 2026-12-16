@@ -95,6 +95,7 @@ class MakeGlobalVariablesScriptHookHandlerTest extends MediaWikiIntegrationTestC
 			$mockExtensionRegistry,
 			$this->getServiceContainer()->getMainConfig(),
 			$this->getServiceContainer()->get( 'ConfirmEditCaptchaFactory' ),
+			$this->getServiceContainer()->get( 'ConfirmEditCaptchaForActionLookup' ),
 			$mockVisualEditorAvailabilityLookup,
 			$mockMobileContext
 		);
@@ -183,6 +184,7 @@ class MakeGlobalVariablesScriptHookHandlerTest extends MediaWikiIntegrationTestC
 			$mockExtensionRegistry,
 			$this->getServiceContainer()->getMainConfig(),
 			$this->getServiceContainer()->get( 'ConfirmEditCaptchaFactory' ),
+			$this->getServiceContainer()->get( 'ConfirmEditCaptchaForActionLookup' ),
 			null,
 			$mockMobileContext
 		);

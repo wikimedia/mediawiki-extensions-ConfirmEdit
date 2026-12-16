@@ -7,6 +7,7 @@ namespace MediaWiki\Extension\ConfirmEdit\Tests\Unit\Hooks\Handlers;
 use MediaWiki\Config\HashConfig;
 use MediaWiki\Extension\ConfirmEdit\Hooks\Handlers\MakeGlobalVariablesScriptHookHandler;
 use MediaWiki\Extension\ConfirmEdit\Services\CaptchaFactory;
+use MediaWiki\Extension\ConfirmEdit\Services\CaptchaForActionLookup;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Registration\ExtensionRegistry;
 use MediaWikiUnitTestCase;
@@ -24,7 +25,8 @@ class MakeGlobalVariablesScriptHookHandlerTest extends MediaWikiUnitTestCase {
 		$objectUnderTest = new MakeGlobalVariablesScriptHookHandler(
 			$this->createNoOpMock( ExtensionRegistry::class ),
 			new HashConfig( [] ),
-			$this->createNoOpMock( CaptchaFactory::class )
+			$this->createNoOpMock( CaptchaFactory::class ),
+			$this->createNoOpMock( CaptchaForActionLookup::class )
 		);
 		$objectUnderTest->onMakeGlobalVariablesScript( $vars, $out );
 

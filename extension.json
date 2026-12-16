@@ -125,7 +125,8 @@
 			"services": [
 				"ExtensionRegistry",
 				"MainConfig",
-				"ConfirmEditCaptchaFactory"
+				"ConfirmEditCaptchaFactory",
+				"ConfirmEditCaptchaForActionLookup"
 			],
 			"optional_services": [
 				"VisualEditor.VisualEditorAvailabilityLookup",

@@ -4,6 +4,7 @@ declare( strict_types = 1 );
 
 namespace MediaWiki\Extension\ConfirmEdit\Tests\Integration\Hooks\Handlers;
 
+use CentralAuthTestUser;
 use MediaWikiIntegrationTestCase;
 
 /**
@@ -64,5 +65,66 @@ class UserGetRightsRemoveHookHandlerTest extends MediaWikiIntegrationTestCase {
 				'expectedUserHasSkipCaptchaRight' => true,
 			],
 		];
+	}
+
+	/** @dataProvider provideTestOnUserGetRightsRemoveForGlobalGroups */
+	public function testOnUserGetRightsRemoveForGlobalGroups(
+		array $globalGroups,
+		bool $expectedUserHasSkipCaptchaRight,
+	): void {
+		$this->markTestSkippedIfExtensionNotLoaded( 'CentralAuth' );
+		$this->overrideConfigValues( [
+			'SkipCaptchaMinimumEditCount' => 10,
+			'SkipCaptchaMinimumEditCountExemptGlobalGroups' => [ 'captcha-exempt' ],
+		] );
+		$this->getDb()->newInsertQueryBuilder()
+			->insertInto( 'global_group_permissions' )
+			->rows( [
+				[ 'ggp_group' => 'captcha-exempt', 'ggp_permission' => 'skipcaptcha' ],
+				[ 'ggp_group' => 'global-ipblock-exempt', 'ggp_permission' => 'skipcaptcha' ],
+			] )
+			->caller( __METHOD__ )
+			->execute();
+
+		$testUser = $this->getMutableTestUser();
+		$centralUser = CentralAuthTestUser::newFromTestUser( $testUser )
+			->save( $this->getDb() )
+			->getCentralUser();
+		foreach ( $globalGroups as $globalGroup ) {
+			$centralUser->addToGlobalGroup( $globalGroup );
+		}
+
+		$user = $testUser->getUser();
+		$user->clearInstanceCache();
+		$this->assertSame( $expectedUserHasSkipCaptchaRight, $user->isAllowed( 'skipcaptcha' ) );
+	}
+
+	public static function provideTestOnUserGetRightsRemoveForGlobalGroups(): array {
+		return [
+			'User in exempt global group' => [
+				'globalGroups' => [ 'captcha-exempt' ],
+				'expectedUserHasSkipCaptchaRight' => true,
+			],
+			'User in exempt and non-exempt global groups' => [
+				'globalGroups' => [ 'captcha-exempt', 'global-ipblock-exempt' ],
+				'expectedUserHasSkipCaptchaRight' => true,
+			],
+			'User only in non-exempt global group' => [
+				'globalGroups' => [ 'global-ipblock-exempt' ],
+				'expectedUserHasSkipCaptchaRight' => false,
+			],
+		];
+	}
+
+	public function testOnUserGetRightsRemoveForUserWithoutGlobalAccount(): void {
+		$this->markTestSkippedIfExtensionNotLoaded( 'CentralAuth' );
+		$this->overrideConfigValues( [
+			'SkipCaptchaMinimumEditCount' => 10,
+			'SkipCaptchaMinimumEditCountExemptGlobalGroups' => [ 'captcha-exempt' ],
+		] );
+		$this->setGroupPermissions( 'sysop', 'skipcaptcha', true );
+
+		$user = $this->getMutableTestUser( [ 'sysop' ] )->getUser();
+		$this->assertFalse( $user->isAllowed( 'skipcaptcha' ) );
 	}
 }

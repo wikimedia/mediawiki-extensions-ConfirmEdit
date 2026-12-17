@@ -135,7 +135,8 @@
 		"UserGetRightsRemoveHookHandler": {
 			"class": "MediaWiki\\Extension\\ConfirmEdit\\Hooks\\Handlers\\UserGetRightsRemoveHookHandler",
 			"services": [
-				"MainConfig"
+				"MainConfig",
+				"ExtensionRegistry"
 			]
 		},
 		"ActionModifyFormFieldsHookHandler": {
@@ -320,8 +321,12 @@
 			"value": 600
 		},
 		"SkipCaptchaMinimumEditCount": {
-			"description": "Minimum number of edits before skipcaptcha rights take effect. Does not apply to users with the bot right.",
+			"description": "Minimum number of edits before skipcaptcha rights take effect. Does not apply to users with the bot right or users in a global group listed in $wgSkipCaptchaMinimumEditCountExemptGlobalGroups.",
 			"value": 0
+		},
+		"SkipCaptchaMinimumEditCountExemptGlobalGroups": {
+			"description": "CentralAuth global groups whose members are exempt from $wgSkipCaptchaMinimumEditCount. Has no effect if CentralAuth is not installed.",
+			"value": []
 		}
 	},
 	"ServiceWiringFiles": [

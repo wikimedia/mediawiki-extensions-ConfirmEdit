@@ -1,0 +1,27 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"hcaptcha-desc": "Confirm Edit کیتے [https://www.hcaptcha.com/ hCaptcha] ماڈیول",
+	"hcaptcha-edit": "وکی کوں خودکار سودھ سپام توں بچاوݨ کیتے، مہربانی کر کے تلوں آلا hCaptcha مکمل کرو:",
+	"hcaptcha-addurl": "تہاݙی سودھ وچ نویں بیرونی لنک شامل ہن۔ وکی کوں خودکار سپام توں بچاوݨ کیتے، مہربانی کر کے تلوں آلا hCaptcha مکمل کرو:",
+	"hcaptcha-badlogin": "وکی کوں خودکار پاس ورڈ توڑݨ توں بچاوݨ کیتے، مہربانی کر کے تلوں آلا hCaptcha مکمل کرو:",
+	"hcaptcha-createaccount": "وکی کوں خودکار کھاتہ بݨاوݨ توں بچاوݨ کیتے، اساں مہربانی نال آکھدے ہاں جو اڳلا hCaptcha مکمل کرو:",
+	"hcaptcha-createaccount-fail": "لڳدا ہے جو تساں hCaptcha مکمل کائنی کیتا۔",
+	"hcaptcha-create": "وکی کوں خودکار ورقہ تخلیق توں بچاوݨ کیتے، اساں مہربانی نال آکھدے ہاں جو اڳلا hCaptcha مکمل کرو:",
+	"hcaptcha-help": "مہربانی کر تے hCaptcha چیلنج مکمل کرو تے جواب قدر captchaWord دے طور تے واپس بھیجو۔",
+	"hcaptcha-privacy-policy": "ایہ سائٹ hCaptcha نال محفوظ ہے تے اوندی [https://www.hcaptcha.com/privacy پرائیویسی پالیسی] تے [https://www.hcaptcha.com/terms خدمت دیاں شرطاں] لاڳو تھیندیاں ہن۔",
+	"hcaptcha-challenge-closed": "جاری رکھݨ کیتے، تساں کوں کیپچا مکمل کرݨا ہوسی۔",
+	"hcaptcha-challenge-expired": "کیپچا مکمل کرݨ دی ویلا حد ختم تھی ڳئی ہے۔ مہربانی کر تے ولا کوشش کرو۔",
+	"hcaptcha-generic-error": "فارم لوڈ کرݨ ویلے غلطی تھئی۔ جاری رکھݨ کیتے، تساں کوں ورقہ ولا لوڈ کرݨا ہوسی۔",
+	"hcaptcha-internal-error": "فارم بھیجݨ ویلے اندرونی غلطی تھئی۔ مہربانی کر تے ولا کوشش کرو۔",
+	"hcaptcha-network-error": "فارم بھیجݨ ویلے نیٹ ورک غلطی تھئی۔ مہربانی کر تے یقینی بݨاو جو تہاݙا کنکشن کم کریندا پئے تے ولا کوشش کرو۔",
+	"hcaptcha-rate-limited": "کیپچا مکمل کرݨ دیاں ٻہوں زیادہ کوششاں تھی ڳئیاں ہن۔ مہربانی کر تے ولا کوشش کرݨ توں پہلے تھوڑا انتظار کرو۔",
+	"hcaptcha-loading-indicator-label": "مہربانی کر تے انتظار کرو جݙاں اساں فارم لوڈ مکمل کریندے ہاں...",
+	"hcaptcha-missing-token": "اساں فارم لوڈ مکمل کائنی کیتا۔ مہربانی کر تے کجھ سیکنڈ انتظار کرو، ول ولا کوشش کرو۔",
+	"hcaptcha-noscript": "جاری رکھݨ کیتے JavaScript چاہیدا ہے۔ اپݨی براؤزر ترتیباں وچ JavaScript چالو کرو تے ورقہ تازہ کرو",
+	"hcaptcha-force-show-captcha-edit": "مہربانی کر تے فارم ولا جمع کراو تے اپݨی ترمیم محفوظ کرݨ کیتے چیلنج مکمل کرو۔",
+	"hcaptcha-visual-editor-error-handler-warning": "اپݨی ترمیم محفوظ کرݨ کیتے مہربانی کر تے فارم ولا جمع کراو۔"
+}

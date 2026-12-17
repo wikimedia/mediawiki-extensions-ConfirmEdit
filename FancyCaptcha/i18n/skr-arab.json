@@ -1,11 +1,18 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"fancycaptcha-desc": "Confirm Edit کیتے Fancy CAPTCHA بݨاوݨ آلا",
+	"fancycaptcha-addurl": "تہاݙی سودھ وچ نویں بیرونی لنک شامل ہن۔ وکی کوں خودکار سپام توں بچاوݨ کیتے، مہربانی کر کے تلوں نظر آوݨ آلے لفظ خانے وچ لکھو ([[Special:Captcha/help|ٻئی معلومات]]):",
+	"fancycaptcha-badlogin": "وکی کوں خودکار پاس ورڈ توڑݨ توں بچاوݨ کیتے، مہربانی کر کے تلوں نظر آوݨ آلے لفظ خانے وچ لکھو ([[Special:Captcha/help|ٻئی معلومات]]):",
 	"fancycaptcha-captcha": "حفاظتی تدبیر",
 	"fancycaptcha-accountcreate": "آپݨے آپ نویں کھاتے بݨاوݨ کنوں روکݨ کیتے ݙٻے وچ  ݙتے ہوئے لفظ درج کرو ([[Special:Captcha/help|ٻیاں معلومات]])",
+	"fancycaptcha-create": "صفحہ بݨاوݨ کیتے، مہربانی کر کے تلوں نظر آوݨ آلے لفظ خانے وچ لکھو ([[Special:Captcha/help|ٻئی معلومات]]):",
+	"fancycaptcha-edit": "ایں صفحے دی سودھ کیتے، مہربانی کر کے تلوں نظر آوݨ آلے لفظ خانے وچ لکھو ([[Special:Captcha/help|ٻئی معلومات]]):",
 	"fancycaptcha-imgcaptcha-ph": "فوٹو وچ نظرݨ آلی لکھت درج کرو",
+	"fancycaptcha-sendemail": "وکی کوں خودکار سپام توں بچاوݨ کیتے، مہربانی کر کے تلوں نظر آوݨ آلے لفظ خانے وچ لکھو ([[Special:Captcha/help|ٻئی معلومات]]):",
 	"fancycaptcha-reload-text": " تازہ کرو"
 }

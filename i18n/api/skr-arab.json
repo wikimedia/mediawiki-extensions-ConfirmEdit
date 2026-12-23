@@ -1,8 +1,11 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
-	"captcha-apihelp-param-captchaword": "کیپچا دا جواب"
+	"captcha-apihelp-param-captchaword": "کیپچا دا جواب",
+	"captcha-apihelp-param-captchaid": "پچھلی درخواست توں CAPTCHA آئی ڈی",
+	"confirmedit-hcaptcha-apihelp-param-forceshowcaptcha": "آیا ݙکھایا گیا hCaptcha CAPTCHA زبردستی ݙکھایا گیا ہئی، جیویں AbuseFilter ایکسٹینشن نتیجے ولوں"
 }

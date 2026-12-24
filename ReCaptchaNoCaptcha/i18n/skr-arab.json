@@ -1,0 +1,16 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"renocaptcha-desc": "تصدیق ترمیم کیتے reCAPTCHA NoCAPTCHA ماڈیول",
+	"renocaptcha-edit": "وکی کوں خودکار ترمیم سپام توں بچاوݨ کیتے، اساں مہربانی نال آکھدے ہاں جو اڳلا CAPTCHA حل کرو:",
+	"renocaptcha-addurl": "تہاݙی ترمیم وچ نویں بیرونی لنک شامل ہن۔ وکی کوں خودکار سپام توں بچاوݨ کیتے، اساں مہربانی نال آکھدے ہاں جو اڳلا CAPTCHA حل کرو:",
+	"renocaptcha-badlogin": "وکی کوں خودکار پاس ورڈ توڑݨ توں بچاوݨ کیتے، اساں مہربانی نال آکھدے ہاں جو اڳلا CAPTCHA حل کرو:",
+	"renocaptcha-createaccount": "وکی کوں خودکار کھاتہ بݨاوݨ توں بچاوݨ کیتے، اساں مہربانی نال آکھدے ہاں جو اڳلا CAPTCHA حل کرو:",
+	"renocaptcha-createaccount-fail": "لڳدے جو تساں CAPTCHA کائنی حل کیتا۔",
+	"renocaptcha-create": "وکی کوں خودکار صفحہ بݨاوݨ توں بچاوݨ کیتے، اساں مہربانی نال آکھدے ہاں جو اڳلا CAPTCHA حل کرو:",
+	"renocaptcha-noscript": "بدقسمتی نال تساں JavaScript غیر فعال کیتا ہے، ایں واسطے اساں خودکار طور تے کائنی سڄاݨ سڳدے جو تساں انسان ہو یا کائنی۔ مہربانی کر تے اتے آلا CAPTCHA حل کرو اتے نتیجے آلا متن ہیٹھ متن خانے وچ نقل کرو:",
+	"renocaptcha-help": "مہربانی کر تے ReCaptcha NoCaptcha چیلنج حل کرو تے جواب دی قدر captchaWord دے طور تے واپس کرو۔"
+}

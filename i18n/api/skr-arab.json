@@ -1,8 +1,10 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
-	"captcha-apihelp-param-captchaword": "کیپچا دا جواب"
+	"captcha-apihelp-param-captchaword": "کیپچا دا جواب",
+	"captcha-apihelp-param-captchaid": "پچھلی درخواست توں CAPTCHA آئی ڈی"
 }

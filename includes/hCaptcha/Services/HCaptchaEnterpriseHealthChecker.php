@@ -96,39 +96,39 @@ class HCaptchaEnterpriseHealthChecker {
 			return $this->isAvailable;
 		}
 
-		$this->isAvailable = (bool)$this->wanObjectCache->getWithSetCallback(
-			$this->wanObjectCache->makeGlobalKey( self::CACHE_AVAILABLE_KEY ),
-			$this->wanObjectCache::TTL_MINUTE,
-			function ( $oldValue, &$ttl ) {
-				$failoverDuration = $this->options->get( 'HCaptchaEnterpriseHealthCheckFailoverDuration' );
-				// The SiteVerify request error count is incremented in
-				// HCaptcha::passCaptcha(), when the SiteVerify request fails
-				// with an HTTP or json-decode error.
-				$failedSiteVerifyRequestCount = (int)$this->bagOStuffCache->get(
-					$this->bagOStuffCache->makeGlobalKey( self::CACHE_SITEVERIFY_ERROR_COUNT_KEY )
+		$callback = function ( $oldValue, &$ttl ) {
+			$failoverDuration = $this->options->get( 'HCaptchaEnterpriseHealthCheckFailoverDuration' );
+			// The SiteVerify request error count is incremented in
+			// HCaptcha::passCaptcha(), when the SiteVerify request fails
+			// with an HTTP or json-decode error.
+			$failedSiteVerifyRequestCount = (int)$this->bagOStuffCache->get(
+				$this->bagOStuffCache->makeGlobalKey( self::CACHE_SITEVERIFY_ERROR_COUNT_KEY )
+			);
+			$siteVerifyErrorThreshold = $this->options->get(
+				'HCaptchaEnterpriseHealthCheckSiteVerifyErrorThreshold'
+			);
+			if ( $failedSiteVerifyRequestCount >= $siteVerifyErrorThreshold ) {
+				$this->logger->warning(
+					'hCaptcha unavailable due to SiteVerify errors: {count} >= {threshold}',
+					[ 'count' => $failedSiteVerifyRequestCount, 'threshold' => $siteVerifyErrorThreshold ]
 				);
-				$siteVerifyErrorThreshold = $this->options->get(
-					'HCaptchaEnterpriseHealthCheckSiteVerifyErrorThreshold'
-				);
-				if ( $failedSiteVerifyRequestCount >= $siteVerifyErrorThreshold ) {
-					$this->logger->warning(
-						'hCaptcha unavailable due to SiteVerify errors: {count} >= {threshold}',
-						[ 'count' => $failedSiteVerifyRequestCount, 'threshold' => $siteVerifyErrorThreshold ]
-					);
-					// Back off for a period of time before rechecking.
-					$ttl = $failoverDuration;
-					$this->recordFailover( 'siteverify_errors' );
-					return 0;
-				}
+				// Back off for a period of time before rechecking.
+				$ttl = $failoverDuration;
+				$this->recordFailover( 'siteverify_errors' );
+				return 0;
+			}
 
-				return 1;
-			},
-			[
-				'lockTSE' => 2,
-				// Default to assuming availability while the value is regenerated
-				'busyValue' => 1,
-			]
-		);
+			return 1;
+		};
+
+		$this->isAvailable = (bool)$this->wanObjectCache->buildGetWithSetCallback()
+			->globalKey( self::CACHE_AVAILABLE_KEY )
+			->keepForAMinute()
+			->allowStale( 2 )
+			// Default to assuming availability while the value is regenerated
+			->busyValue( 1 )
+			->callback( $callback )
+			->fetch();
 
 		$timer->setLabel( 'result', $this->isAvailable ? 'true' : 'false' )->stop();
 		return $this->isAvailable;
